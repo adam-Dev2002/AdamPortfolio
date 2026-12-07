@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { CaretRight, Play, Stack } from '@/components/slab'
 import { profile } from '@/data/profile'
+import { projectDemos } from '@/data/projectDemos'
 import QuickMenu from './QuickMenu'
 
 /**
@@ -81,19 +82,19 @@ export function HomeExplore() {
       <div className="hsec">
         <h2 className="hsec__title">
           <Link to="/showcase" className="hsec__link">
-            Project demo
+            Project demos
             <CaretRight size={16} weight="bold" aria-hidden="true" />
           </Link>
         </h2>
       </div>
-      <Link to="/showcase" className="hproof" aria-label="Watch the FU Media AI-powered file management demo">
+      <Link to="/showcase" className="hproof" aria-label="Watch AI customer support, Joblink, and appointment automation demos">
         <span className="hproof__stage">
-          <img src="/images/fu-media.jpg" alt="" loading="lazy" />
+          <img src={projectDemos.customerSupport.thumbnail} alt="" loading="lazy" />
           <span className="hproof__play" aria-hidden="true"><Play size={20} weight="fill" /></span>
         </span>
         <span className="hproof__copy">
-          <span className="hproof__title">Watch my FU Media project demo</span>
-          <span className="hproof__meta">AI-powered file management · Capstone</span>
+          <span className="hproof__title">See my projects in action</span>
+          <span className="hproof__meta">AI support · Joblink · Appointment automation</span>
         </span>
       </Link>
     </>

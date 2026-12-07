@@ -14,6 +14,7 @@ Adam R. Romas's personal portfolio, focused on AI engineering, n8n automation, w
 - Click any gallery image to open a fullscreen viewer with a translucent backdrop, zoom buttons, Ctrl/Cmd + scroll zoom, drag-to-pan, and Fit width. Close with Escape, the close button, or the background to return to the same gallery image.
 - HD workflow diagrams and explanations derived from n8n exports.
 - FU Media demo video, 5S Plumbing website, restaurant app designs, and pet shop business card.
+- Three featured video demos at the top of Showcase: AI Customer Support & Lead Automation, Joblink Tracker, and Appointment Booking Automation. Each uses an uploaded MP4 with a visible poster thumbnail and native playback, volume, seeking, and fullscreen controls. Visitors watch directly in the portfolio; AI support and Joblink also have video tabs in their project galleries.
 - Closeby mobile app with its React Native / Expo stack, screenshot gallery, and GitHub source link.
 - Resume download and LinkedIn, Facebook, Upwork, and GitHub links.
 
@@ -45,11 +46,14 @@ Use `adam-port/portfolio-template-main` as the Root Directory if deploying the e
 
 - Profile, introduction, contact details, and social links: `src/data/profile.ts`
 - Project thumbnails and galleries: `src/data/portfolio.ts`
+- Featured video sources and thumbnails: `src/data/projectDemos.ts`, `public/videos/demos/`, and `public/images/demos/`
 - Overview captions and assets: `src/data/projectOverviews.ts` and `public/images/overviews/`. Regenerate the eight matching covers with `node scripts/capture-project-overviews.mjs`; Closeby keeps its original overview.
 - 5S Plumbing page captions and gallery: `src/data/plumbing.ts`
 - n8n workflow descriptions and captions: `src/data/workflows.ts`
 - Images, workflow previews, and resume: `public/`
 - Shared preview and card styling: `src/styles/portfolio-ui.css`
+
+The three featured MP4s are web copies of the supplied project recordings, encoded as 1080p H.264 video with AAC audio and fast-start metadata. The original recordings remain unchanged. Players load metadata only when their preview opens; thumbnails load separately. Keep `public/videos/demos/` and `public/images/demos/` in the deployment so playback also works on the published website. FU Media retains its existing YouTube embed.
 
 Generated workflow diagrams and screenshots are included. `node scripts/capture-workflows.mjs "<path-to-updated-workflow.json>"` renders the updated PH WFH workflow; the original Gemini Gmail Assistant export must also exist two directories above the checkout. Diagrams show node labels and connections, not live n8n executions. Raw exports and their credentials are not published.
 

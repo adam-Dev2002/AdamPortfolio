@@ -1,4 +1,4 @@
-import { ArrowUpRight } from '@/components/slab'
+import { ArrowUpRight, Play } from '@/components/slab'
 import { useState } from 'react'
 import { portfolioProjects } from '@/data/portfolio'
 import ProjectPreview from './ProjectPreview'
@@ -20,6 +20,7 @@ export default function PortfolioCards() {
           {project.imageSrc ? (
             <span className={`portfolio-card__media portfolio-card__media--${project.imageFit ?? 'cover'}${project.imageInset ? ' portfolio-card__media--inset' : ''}`}>
               <img src={project.imageSrc} alt={project.imageAlt ?? ''} style={{ objectPosition: project.imagePosition }} loading="lazy" decoding="async" />
+              {(project.videoSrc || project.videoId) && <span className="portfolio-card__video-badge"><Play size={12} weight="fill" aria-hidden="true" /> Video demo</span>}
             </span>
           ) : (
             <span className="portfolio-card__media portfolio-card__media--website" aria-hidden="true">

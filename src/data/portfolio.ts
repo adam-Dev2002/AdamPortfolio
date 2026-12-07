@@ -1,6 +1,7 @@
 import { workflowProjects } from './workflows'
 import { plumbingGallery } from './plumbing'
 import { projectOverviews } from './projectOverviews'
+import { demoGalleryFrame, projectDemos } from './projectDemos'
 
 export type PortfolioProject = {
   title: string
@@ -19,8 +20,9 @@ export type PortfolioProject = {
   linkLabel: string
   external?: boolean
   sourceHref?: string
-  gallery?: { src: string; alt: string; label: string; caption?: string; previewWidth?: number; videoId?: string }[]
+  gallery?: { src: string; alt: string; label: string; caption?: string; previewWidth?: number; videoId?: string; videoSrc?: string }[]
   videoId?: string
+  videoSrc?: string
   previewWidth?: number
 }
 
@@ -51,6 +53,8 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     title: 'Joblink Tracker',
+    videoId: projectDemos.joblink.videoId,
+    videoSrc: projectDemos.joblink.videoSrc,
     category: 'Web app · Job application tracking',
     description: 'Find job opportunities, track applications, and plan interviews and next steps in one place.',
     details: 'Joblink helps job seekers keep their search organized. Save interesting roles, track each application from the first step to an interview or offer, and plan tasks and interview dates. A calendar, saved links, research sheet, and career news keep useful information close at hand.',
@@ -63,6 +67,7 @@ export const portfolioProjects: PortfolioProject[] = [
     external: true,
     gallery: [
       projectOverviews.joblink,
+      demoGalleryFrame(projectDemos.joblink),
       { src: '/images/joblink/joblink-dashboard.png', alt: 'Joblink workspace dashboard with application and planning summaries', label: 'Dashboard', caption: 'Live dashboard with clearly labeled demo applications. Summary cards show applications, interviews, open tasks, and upcoming events, with recent applications and shortcuts below. Demo outcomes are fictional.' },
       { src: '/images/joblink/joblink-jobs.png', alt: 'Joblink Explore Jobs page with search filters and job cards', label: 'Explore jobs', caption: 'Live Explore Jobs screenshot captured at 3840 x 2160. Search by keyword and feed, classify by role, and filter loaded listings by location and employment type. Listings from Remotive, Arbeitnow, and Jobicy link to their original application pages and provide a Save action.' },
       { src: '/images/joblink/joblink-news.png', alt: 'Joblink career news page with topic filters, DEV Community stories, and upcoming events', label: 'News & events', caption: 'Live news and events screenshot captured at 3840 x 2160. Career, remote-work, and productivity topics organize DEV Community stories with author attribution. Upcoming events and Philippine career-resource links support the job-search workspace.' },

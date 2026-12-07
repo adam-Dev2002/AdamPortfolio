@@ -13,6 +13,7 @@ import {
   type Icon,
 } from '@/components/slab'
 import { profile } from '@/data/profile'
+import { projectDemos } from '@/data/projectDemos'
 
 function CardHead({
   Icon,
@@ -110,11 +111,14 @@ export default function HomeBento() {
       </Link>
 
       <Link to="/showcase" className="bento__card bento__card--ai">
-        <CardHead Icon={Play} title="Video demo" desc="See FU Media, my AI-powered media manager capstone." />
-        <div className="bento__media bento__fan" aria-hidden="true">
-          <span className="bento__photo">
-            <img src="/images/fu-media.jpg" alt="" loading="lazy" decoding="async" />
-          </span>
+        <CardHead Icon={Play} title="Project demos" desc="AI customer support, Joblink, and appointment automation." />
+        <div className="bento__media bento__fan bento__demo-stack" aria-hidden="true">
+          {Object.values(projectDemos).map((demo, index) => (
+            <span key={demo.videoId} className="bento__demo-poster" style={{ '--demo-index': index } as CSSProperties}>
+              <img src={demo.thumbnail} alt="" loading="lazy" decoding="async" />
+            </span>
+          ))}
+          <span className="bento__demo-play"><Play size={18} weight="fill" /></span>
         </div>
       </Link>
 

@@ -1,9 +1,12 @@
 import type { PortfolioProject } from './portfolio'
 import { projectOverviews } from './projectOverviews'
+import { demoGalleryFrame, projectDemos } from './projectDemos'
 
 export const workflowProjects: PortfolioProject[] = [
   {
     title: 'AI Customer Support & Lead CRM',
+    videoId: projectDemos.customerSupport.videoId,
+    videoSrc: projectDemos.customerSupport.videoSrc,
     featured: true,
     category: 'Web app · Customer support & automation',
     description: 'Organize customer questions, review AI-written replies, and follow up with potential customers.',
@@ -19,6 +22,7 @@ export const workflowProjects: PortfolioProject[] = [
     sourceHref: 'https://github.com/adam-Dev2002/AI-Customer-Lead-CRM-System',
     gallery: [
       projectOverviews.customerSupport,
+      demoGalleryFrame(projectDemos.customerSupport),
       {
         src: '/images/customer-support/dashboard.png',
         alt: 'ClearFlow demo dashboard with 16 sample leads, inquiry growth, reply reviews, and follow-ups due',

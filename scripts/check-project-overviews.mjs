@@ -15,11 +15,11 @@ for (const screenshot of provenance.screenshots) {
 }
 
 const projects = [
-  { title: 'AI Customer Support & Lead CRM', cover: 'customer-support', tabs: ['Overview', 'Dashboard', 'Leads', 'Inbox', 'Reply review', 'Follow-ups', 'Settings', 'At a glance', 'Support drafts', 'Lead capture', 'Follow-up route', 'Dashboard sync', 'Confirmed sending', 'Full workflow'] },
+  { title: 'AI Customer Support & Lead CRM', cover: 'customer-support', tabs: ['Overview', 'Demo video', 'Dashboard', 'Leads', 'Inbox', 'Reply review', 'Follow-ups', 'Settings', 'At a glance', 'Support drafts', 'Lead capture', 'Follow-up route', 'Dashboard sync', 'Confirmed sending', 'Full workflow'] },
   { title: 'Gemini Gmail Assistant', cover: 'gmail-assistant', tabs: ['Overview', 'Email assistant'] },
   { title: 'PH WFH Job Finder', cover: 'job-finder', tabs: ['Overview', 'Full workflow', 'Search schedule', 'Discover jobs', 'Write applications', 'Attach & save', 'Tracker datasheet'] },
   { title: 'Closeby', src: '/images/closeby/closeby-overview.png', tabs: ['Overview', 'Android map', 'Activity history', 'Spaces', 'Safety', 'Settings', 'Sign in'] },
-  { title: 'Joblink Tracker', cover: 'joblink', tabs: ['Overview', 'Dashboard', 'Explore jobs', 'News & events', 'Applications', 'CSV export', 'Task board', 'Calendar', 'Links', 'Sheet', 'Settings', 'Desktop', 'Mobile'] },
+  { title: 'Joblink Tracker', cover: 'joblink', tabs: ['Overview', 'Demo video', 'Dashboard', 'Explore jobs', 'News & events', 'Applications', 'CSV export', 'Task board', 'Calendar', 'Links', 'Sheet', 'Settings', 'Desktop', 'Mobile'] },
   { title: '5S Plumbing', cover: 'plumbing', tabs: ['Overview', 'Home', 'About', 'Services', 'Contact', 'Testimonials', 'FAQ', 'Drain cleaning', 'Gas lines', 'Plumbing', 'Heating & cooling', 'Commercial', 'Remodeling'] },
   { title: 'FU Media', cover: 'fu-media', tabs: ['Overview', 'Demo video'] },
   { title: 'Restaurant App', cover: 'restaurant', tabs: ['Overview', 'Main menu', 'Sushi menu', 'Dish details'] },
@@ -79,6 +79,11 @@ try {
           assert.equal(await dialog.getByRole('link', { name: 'GitHub source' }).getAttribute('href'), 'https://github.com/adam-Dev2002/AI-Customer-Lead-CRM-System')
           for (const tab of project.tabs.slice(1)) {
             await dialog.getByRole('button', { name: tab, exact: true }).click()
+            if (tab === 'Demo video') {
+              assert.equal(await dialog.locator('video').getAttribute('src'), '/videos/demos/customer-support.mp4')
+              assert.equal(await dialog.locator('iframe').count(), 0, 'The uploaded demo plays locally')
+              continue
+            }
             await image.evaluate(img => img.decode())
             if (['Dashboard', 'Leads', 'Inbox', 'Reply review', 'Follow-ups', 'Settings'].includes(tab)) {
               assert.deepEqual(await image.evaluate(img => [img.naturalWidth, img.naturalHeight]), [1440, 1000])

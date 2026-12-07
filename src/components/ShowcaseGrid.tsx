@@ -1,6 +1,6 @@
 import { ArrowUpRight } from '@/components/slab'
 import PortfolioCards from './PortfolioCards'
-import YoutubeDemo from './YoutubeDemo'
+import ProjectDemos from './ProjectDemos'
 import PageBack from './PageBack'
 
 import { upworkUrl } from '@/data/profile'
@@ -19,12 +19,12 @@ export default function ShowcaseGrid() {
         </p>
       </header>
 
-      <YoutubeDemo />
+      <ProjectDemos />
 
       <div className="portfolio-showcase__projects">
         <div className="portfolio-showcase__projects-head">
           <div>
-            <span className="pgrid__eyebrow">More projects</span>
+            <span className="pgrid__eyebrow">Explore the portfolio</span>
             <h2>Selected work</h2>
           </div>
           <a href={upworkUrl} target="_blank" rel="noopener noreferrer">

@@ -1,18 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { ArrowLeft, ArrowUpRight, X } from '@/components/slab'
+import { ArrowLeft, ArrowUpRight, Play, X, YoutubeLogo } from '@/components/slab'
 import ImageLightbox from './ImageLightbox'
+import ProjectVideo from './ProjectVideo'
 import type { PortfolioProject } from '@/data/portfolio'
 import { SCROLLER_ID } from '@/hooks/useLenis'
 
-export default function ProjectPreview({ project, onClose }: { project: PortfolioProject; onClose: () => void }) {
+export default function ProjectPreview({ project, initialVideo = false, onClose }: { project: PortfolioProject; initialVideo?: boolean; onClose: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   const fullscreenTriggerRef = useRef<HTMLButtonElement | null>(null)
-  const [frame, setFrame] = useState(0)
   const [fullscreen, setFullscreen] = useState(false)
-  const gallery = project.gallery ?? [{ src: project.imageSrc!, alt: project.imageAlt ?? project.title, label: project.videoId ? 'Demo video' : 'Preview', videoId: project.videoId }]
+  const gallery = project.gallery ?? [{ src: project.imageSrc!, alt: project.imageAlt ?? project.title, label: project.videoSrc || project.videoId ? 'Demo video' : 'Preview', videoId: project.videoId, videoSrc: project.videoSrc }]
+  const videoFrame = gallery.findIndex(image => image.videoSrc || image.videoId)
+  const [frame, setFrame] = useState(() => initialVideo ? Math.max(0, videoFrame) : 0)
   const activeFrame = gallery[frame]
+  const isVideo = Boolean(activeFrame.videoSrc || activeFrame.videoId)
   const isOverview = activeFrame.label === 'Overview'
   const previewWidth = isOverview ? undefined : activeFrame.previewWidth ?? project.previewWidth
   const isPhoneScreen = project.title === 'Restaurant App' && !isOverview
@@ -78,18 +81,20 @@ export default function ProjectPreview({ project, onClose }: { project: Portfoli
         <div className="project-preview__toolbar">
           <div className="project-preview__tabs" aria-label="Project views">
             {gallery.map((image, index) => (
-              <button key={image.src} className="preview-control" aria-pressed={frame === index} onClick={() => selectFrame(index)}>{image.label}</button>
+              <button key={image.src} className={`preview-control${image.videoSrc || image.videoId ? ' preview-control--video' : ''}`} aria-pressed={frame === index} onClick={() => selectFrame(index)}>{(image.videoSrc || image.videoId) && <Play size={14} weight="fill" aria-hidden="true" />}{image.label}</button>
             ))}
           </div>
-          {!activeFrame.videoId && (
+          {!isVideo && (
             <>
               <button className="preview-control" onClick={event => { fullscreenTriggerRef.current = event.currentTarget; setFullscreen(true) }}>Open fullscreen</button>
               <span className="project-preview__pan-hint">Click the image to open fullscreen</span>
             </>
           )}
         </div>
-        <div ref={stageRef} tabIndex={0} role="region" aria-label="Scrollable project preview" className={`project-preview__stage${isOverview ? ' project-preview__stage--overview' : ''}${isPhoneScreen ? ' project-preview__stage--phone' : ''}`}>
-          {activeFrame.videoId ? (
+        <div ref={stageRef} tabIndex={0} role="region" aria-label="Scrollable project preview" className={`project-preview__stage${isOverview ? ' project-preview__stage--overview' : ''}${isPhoneScreen ? ' project-preview__stage--phone' : ''}${isVideo ? ' project-preview__stage--video' : ''}`}>
+          {activeFrame.videoSrc ? (
+            <ProjectVideo key={activeFrame.videoSrc} src={activeFrame.videoSrc} poster={activeFrame.src} title={project.title} />
+          ) : activeFrame.videoId ? (
             <div className="portfolio-video__frame">
               <iframe src={`https://www.youtube-nocookie.com/embed/${activeFrame.videoId}`} title={`${project.title} project demo`} referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
             </div>
@@ -113,7 +118,9 @@ export default function ProjectPreview({ project, onClose }: { project: Portfoli
               {activeFrame.caption && <p className="project-preview__caption">{activeFrame.caption}</p>}
             </div>
           ) : <p>{activeFrame.caption ?? project.details}</p>}
-          {(project.external || project.sourceHref) && <div className="project-preview__links">
+          {(project.external || project.sourceHref || videoFrame >= 0) && <div className="project-preview__links">
+            {videoFrame >= 0 && !isVideo && <button className="preview-control preview-control--video" onClick={() => selectFrame(videoFrame)}><Play size={15} weight="fill" aria-hidden="true" />Watch demo</button>}
+            {!activeFrame.videoSrc && activeFrame.videoId && <a className="preview-control preview-control--video" href={`https://www.youtube.com/watch?v=${activeFrame.videoId}`} target="_blank" rel="noopener noreferrer"><YoutubeLogo size={17} weight="fill" aria-hidden="true" />Open on YouTube<ArrowUpRight size={16} /></a>}
             {project.external && <a className="preview-control" href={project.href} target="_blank" rel="noopener noreferrer">{project.linkLabel}<ArrowUpRight size={16} /></a>}
             {project.sourceHref && <a className="preview-control" href={project.sourceHref} target="_blank" rel="noopener noreferrer">GitHub source<ArrowUpRight size={16} /></a>}
           </div>}
